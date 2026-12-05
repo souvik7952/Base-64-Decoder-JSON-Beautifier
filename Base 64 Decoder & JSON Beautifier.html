@@ -474,11 +474,24 @@ let beautifiedJSON = '';  // Last prettified JSON string
 let isDarkTheme   = true; // Tracks current theme
 
 // ── Theme toggle ───────────────────────────────────────────────────
-function toggleTheme() {
-  isDarkTheme = !isDarkTheme;
+function applyTheme() {
   document.documentElement.setAttribute('data-theme', isDarkTheme ? 'dark' : 'light');
   document.getElementById('themeToggle').textContent = isDarkTheme ? '☀️ Light mode' : '🌙 Dark mode';
 }
+
+function toggleTheme() {
+  isDarkTheme = !isDarkTheme;
+  applyTheme();
+  try { localStorage.setItem('themePreference', isDarkTheme ? 'dark' : 'light'); } catch (e) {}
+}
+
+// Restore the last used theme on load
+try {
+  if (localStorage.getItem('themePreference') === 'light') {
+    isDarkTheme = false;
+    applyTheme();
+  }
+} catch (e) {}
 
 // ── Input textarea change handler ──────────────────────────────────
 function onInputChange() {
